@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DriveTribe Tyres - Premium motorcycle tyres, designed for superior performance, safety, and durability. Top-Quality Tyres for all riding styles.">
+    <title>DriveTribe Tyres | Premium Metzeler, Pirelli & Michelin Tyres Online</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+</head>
+<body>
+    <!-- Preloader -->
+    <!-- <div class="preloader">
+        <div class="loader">
+            <div class="tire-animation">
+                <i class="fas fa-circle-notch"></i>
+            </div>
+            <p>DRIVETRIBE TYRES</p>
+        </div>
+    </div> -->
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-wrapper">
+                    <a href="index.html"><img src="images/drivetribelogo.png" alt="Drivetribe Tyres Logo" class="logo-image"></a>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="nav-search">
+                <form class="search-form" id="navSearchForm">
+                    <div class="search-input-wrapper">
+                        <input type="text" class="search-input" id="navSearchInput" placeholder="Search products by name or category..." autocomplete="off">
+                        <button type="submit" class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="search-results" id="searchResults"></div>
+                </form>
+            </div>
+            
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger-menu-btn" id="hamburgerBtn">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">Categories <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu mega-menu">
+                            <div class="mega-menu-column">
+                                <h4>Tyre Types</h4>
+                                <a href="supersports-tyres.html">Supersports Tyres</a>
+                                <a href="sport-touring-tyres.html">Sport Touring Tyres</a>
+                                <a href="dual-sport-tyres.html">Dual-Sport Tyres</a>
+                                <a href="cruiser-tyres.html">Cruiser Tyres</a>
+                                <a href="knobby-tyres.html">Knobby Tyres</a>
+                                <a href="racing-slicks.html">Racing Slicks</a>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h4>Top Brands</h4>
+                                <a href="pirelli.html">Pirelli</a>
+                                <a href="metzeler.html">Metzeler</a>
+                                <a href="michelin.html">Michelin</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">Vehicle Brands <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu mega-menu wide">
+                            <div class="mega-menu-column">
+                                <a href="aprilia.html">Aprilia</a>
+                                <a href="benelli.html">Benelli</a>
+                                <a href="bmw.html">BMW</a>
+                                <a href="ducati.html">Ducati</a>
+                                <a href="reisemoto.html">Reise Moto</a>
+                                <a href="ceat.html">Ceat</a>
+                            </div>
+                            <div class="mega-menu-column">
+                                <a href="harley-davidson.html">Harley Davidson</a>
+                                <a href="honda.html">Honda</a>
+                                <a href="indian.html">Indian</a>
+                                <a href="kawasaki.html">Kawasaki</a>
+                                <a href="vrdestien.html">Vrdestien Tyres</a>
+                                <a href="MRF.html">MRF</a>
+                            </div>
+                            <div class="mega-menu-column">
+                                <a href="ktm.html">KTM</a>
+                                <a href="mv-agusta.html">MV Agusta</a>
+                                <a href="moto-morini.html">Moto Morini</a>
+                                <a href="royal-enfield.html">Royal Enfield</a>
+                                <a href="dunlop.html">Dunlop</a>
+                                <a href="brembo.html">Brembo</a>
+                            </div>
+                            <div class="mega-menu-column">
+                                <a href="suzuki.html">Suzuki</a>
+                                <a href="triumph.html">Triumph</a>
+                                <a href="ultraviolette.html">Ultraviolette</a>
+                                <a href="yamaha.html">Yamaha</a>
+                                <a href="apollo.html">Apollo</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Blogs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link hot-deals">
+                            <span class="fire-icon"></span> Contact Us
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="particles"></div>
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line-1">PREMIUM</span>
+                    <span class="title-line-2">MOTORCYCLE</span>
+                    <span class="title-line-3">TYRES</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Designed for superior performance, safety, and durability
+                </p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Top-Quality Tyres for all riding styles</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Expert Recommendations tailored to your bike</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>PAN INDIA Delivery - Quick and reliable</span>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <button onclick="window.location.href='product.html'" class="btn btn-primary">
+                        <span>Shop Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-secondary">
+                        <span>View Catalog</span>
+                        <i class="fas fa-book-open"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="tyre-showcase">
+                    <div class="rotating-tyre">
+                        <img src="images/hero-tyre.png" alt="Premium Motorcycle Tyre">
+                    </div>
+                    <div class="brand-badges">
+                        <div class="badge">PIRELLI</div>
+                        <div class="badge">METZELER</div>
+                        <div class="badge">MICHELIN</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- Hot Deals Banner -->
+   <section class="vehicle-brands">
+        <div class="vehicle-brands-wrapper">
+          <div class="vehicle-brands-logos">
+            <div class="vehicle-brands-logos-slide primary" style="">
+      <a href="./vehicle/Aprilia" title="Tyres for Aprilia Bikes">
+        <img src="https://i.postimg.cc/14xpGR56/Aprillia-removebg-preview-1.png" loading="lazy" alt="Tyres for Aprilia Bikes">
+        <h3>Aprilia</h3>
+      </a>
+    
+      <a href="./vehicle/BMW" title="Tyres for BMW bikes">
+        <img src="https://i.postimg.cc/vHWpC5kH/2.png" loading="lazy" alt="Tyres for BMW bikes">
+        <h3>BMW</h3>
+      </a>
+    
+      <a href="./vehicle/Benelli" title="Tyres For Benelli bikes">
+        <img src="https://i.postimg.cc/MKkPbqLd/Benelli-removebg-preview-1.png" loading="lazy" alt="Tyres For Benelli bikes">
+        <h3>Benelli</h3>
+      </a>
+    
+      <a href="./vehicle/Ducati" title="Tyres for Ducati Bikes">
+        <img src="https://i.postimg.cc/mgjKgBTv/4.png" loading="lazy" alt="Tyres for Ducati Bikes">
+        <h3>Ducati</h3>
+      </a>
+    
+      <a href="./vehicle/Harley%20Davidson" title="Tyres for Harley Davidson">
+        <img src="https://i.postimg.cc/SQ9LGdYR/5.png" loading="lazy" alt="Tyres for Harley Davidson">
+        <h3>Harley Davidson</h3>
+      </a>
+    
+      <a href="./vehicle/Honda" title="Tyres for Honda Bikes">
+        <img src="https://i.postimg.cc/BZNhFNrF/6.png" loading="lazy" alt="Tyres for Honda Bikes">
+        <h3>Honda</h3>
+      </a>
+    
+      <a href="./vehicle/Indian" title="Indian Bikes Tyre">
+        <img src="https://i.postimg.cc/qv6Q9rzc/7.png" loading="lazy" alt="Indian Bikes Tyre">
+        <h3>Indian</h3>
+      </a>
+    
+      <a href="./vehicle/KTM" title="KTM bike tyres">
+        <img src="https://i.postimg.cc/ZKRwxpmM/8.png" loading="lazy" alt="KTM bike tyres">
+        <h3>KTM</h3>
+      </a>
+    
+      <a href="./vehicle/Kawasaki" title="kawasaki bike tyres">
+        <img src="https://i.postimg.cc/9FnJ80FF/9.png" loading="lazy" alt="kawasaki bike tyres">
+        <h3>Kawasaki</h3>
+      </a>
+    
+      <a href="./vehicle/MV%20Agusta" title="MV Agusta Bike Tyres">
+        <img src="https://i.postimg.cc/Y9Rx1qs7/11.png" loading="lazy" alt="MV Agusta Bike Tyres">
+        <h3>MV Agusta</h3>
+      </a>
+    
+      <a href="./vehicle/Moto%20Morini" title="Tyres For Moto Morini">
+        <img src="https://i.postimg.cc/Twf9LWQQ/10.png" loading="lazy" alt="Tyres For Moto Morini">
+        <h3>Moto Morini</h3>
+      </a>
+    
+      <a href="./vehicle/Royal%20Enfield" title="Tyres for Royal Enfield">
+        <img src="https://i.postimg.cc/ZRMPqFGw/RE-removebg-preview-1.png" loading="lazy" alt="Tyres for Royal Enfield">
+        <h3>Royal Enfield</h3>
+      </a>
+    
+      <a href="./vehicle/Suzuki" title="Suzuki bike tyres">
+        <img src="https://i.postimg.cc/3wM9hqvs/12.png
+" loading="lazy" alt="Suzuki bike tyres">
+        <h3>Suzuki</h3>
+      </a>
+    
+      <a href="./vehicle/Triumph" title="Triumph Bike Tyres">
+        <img src="https://i.postimg.cc/bvQgwR0s/13.png" loading="lazy" alt="Triumph Bike Tyres">
+        <h3>Triumph</h3>
+      </a>
+    
+      <a href="./vehicle/Ultraviolette" title="Tyres for Ultraviolette">
+        <img src="https://i.postimg.cc/qq7xQVP3/14.png" loading="lazy" alt="Tyres for Ultraviolette">
+        <h3>Ultraviolette</h3>
+      </a>
+    
+      <a href="./vehicle/Yamaha" title="Yamaha bike tyres">
+        <img src="https://i.postimg.cc/XqDcz1WD/15.png" loading="lazy" alt="Yamaha bike tyres">
+        <h3>Yamaha</h3>
+      </a>
+    </div>
+            <div class="vehicle-brands-logos-slide secondary" style="">
+      <a href="./vehicle/Aprilia" title="Tyres for Aprilia Bikes">
+        <img src="https://i.postimg.cc/14xpGR56/Aprillia-removebg-preview-1.png" loading="lazy" alt="Tyres for Aprilia Bikes">
+        <h3>Aprilia</h3>
+      </a>
+    
+      <a href="./vehicle/BMW" title="Tyres for BMW bikes">
+        <img src="https://i.postimg.cc/vHWpC5kH/2.png" loading="lazy" alt="Tyres for BMW bikes">
+        <h3>BMW</h3>
+      </a>
+    
+      <a href="./vehicle/Benelli" title="Tyres For Benelli bikes">
+        <img src="https://i.postimg.cc/MKkPbqLd/Benelli-removebg-preview-1.png" loading="lazy" alt="Tyres For Benelli bikes">
+        <h3>Benelli</h3>
+      </a>
+    
+      <a href="./vehicle/Ducati" title="Tyres for Ducati Bikes">
+        <img src="https://i.postimg.cc/mgjKgBTv/4.png" loading="lazy" alt="Tyres for Ducati Bikes">
+        <h3>Ducati</h3>
+      </a>
+    
+      <a href="./vehicle/Harley%20Davidson" title="Tyres for Harley Davidson">
+        <img src="https://i.postimg.cc/SQ9LGdYR/5.png" loading="lazy" alt="Tyres for Harley Davidson">
+        <h3>Harley Davidson</h3>
+      </a>
+    
+      <a href="./vehicle/Honda" title="Tyres for Honda Bikes">
+        <img src="https://i.postimg.cc/BZNhFNrF/6.png" loading="lazy" alt="Tyres for Honda Bikes">
+        <h3>Honda</h3>
+      </a>
+    
+      <a href="./vehicle/Indian" title="Indian Bikes Tyre">
+        <img src="https://i.postimg.cc/qv6Q9rzc/7.png" loading="lazy" alt="Indian Bikes Tyre">
+        <h3>Indian</h3>
+      </a>
+    
+      <a href="./vehicle/KTM" title="KTM bike tyres">
+        <img src="https://i.postimg.cc/ZKRwxpmM/8.png" loading="lazy" alt="KTM bike tyres">
+        <h3>KTM</h3>
+      </a>
+    
+      <a href="./vehicle/Kawasaki" title="kawasaki bike tyres">
+        <img src="https://i.postimg.cc/9FnJ80FF/9.png" loading="lazy" alt="kawasaki bike tyres">
+        <h3>Kawasaki</h3>
+      </a>
+    
+      <a href="./vehicle/MV%20Agusta" title="MV Agusta Bike Tyres">
+        <img src="https://i.postimg.cc/Y9Rx1qs7/11.png" loading="lazy" alt="MV Agusta Bike Tyres">
+        <h3>MV Agusta</h3>
+      </a>
+    
+      <a href="./vehicle/Moto%20Morini" title="Tyres For Moto Morini">
+        <img src="https://i.postimg.cc/Twf9LWQQ/10.png" loading="lazy" alt="Tyres For Moto Morini">
+        <h3>Moto Morini</h3>
+      </a>
+    
+      <a href="./vehicle/Royal%20Enfield" title="Tyres for Royal Enfield">
+        <img src="https://i.postimg.cc/ZRMPqFGw/RE-removebg-preview-1.png" loading="lazy" alt="Tyres for Royal Enfield">
+        <h3>Royal Enfield</h3>
+      </a>
+    
+      <a href="./vehicle/Suzuki" title="Suzuki bike tyres">
+        <img src="https://i.postimg.cc/3wM9hqvs/12.png
+" loading="lazy" alt="Suzuki bike tyres">
+        <h3>Suzuki</h3>
+      </a>
+    
+      <a href="./vehicle/Triumph" title="Triumph Bike Tyres">
+        <img src="https://i.postimg.cc/bvQgwR0s/13.png" loading="lazy" alt="Triumph Bike Tyres">
+        <h3>Triumph</h3>
+      </a>
+    
+      <a href="./vehicle/Ultraviolette" title="Tyres for Ultraviolette">
+        <img src="https://i.postimg.cc/qq7xQVP3/14.png" loading="lazy" alt="Tyres for Ultraviolette">
+        <h3>Ultraviolette</h3>
+      </a>
+    
+      <a href="./vehicle/Yamaha" title="Yamaha bike tyres">
+        <img src="https://i.postimg.cc/XqDcz1WD/15.png" loading="lazy" alt="Yamaha bike tyres">
+        <h3>Yamaha</h3>
+      </a>
+    </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+    <!-- Search Section -->
+    <!-- <section class="search-section">
+        <div class="container">
+            <h2 class="section-title">Find Your Perfect Tyres</h2>
+            <p class="section-subtitle">Search by vehicle or tyre size</p>
+            
+            <div class="search-tabs">
+                <button class="tab-btn active" data-tab="vehicle">
+                    <i class="fas fa-motorcycle"></i>
+                    Search by Vehicle
+                </button>
+                <button class="tab-btn" data-tab="size">
+                    <i class="fas fa-ruler"></i>
+                    Search by Size
+                </button>
+            </div>
+            
+            <div class="search-content">
+                <div class="search-panel active" id="vehicle-search">
+                    <div class="search-form">
+                        <div class="form-group">
+                            <label>Select Brand</label>
+                            <select class="form-select">
+                                <option>Select Brand</option>
+                                <option>Honda</option>
+                                <option>Yamaha</option>
+                                <option>Kawasaki</option>
+                                <option>Suzuki</option>
+                                <option>BMW</option>
+                                <option>Ducati</option>
+                                <option>KTM</option>
+                                <option>Royal Enfield</option>
+                                <option>Harley Davidson</option>
+                                <option>Triumph</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Model</label>
+                            <select class="form-select">
+                                <option>Select Model</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-search">
+                            <i class="fas fa-search"></i>
+                            Search Tyres
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="search-panel" id="size-search">
+                    <div class="search-form">
+                        <div class="form-group">
+                            <label>Select Width</label>
+                            <select class="form-select">
+                                <option>Select Width</option>
+                                <option>110</option>
+                                <option>120</option>
+                                <option>130</option>
+                                <option>140</option>
+                                <option>150</option>
+                                <option>160</option>
+                                <option>170</option>
+                                <option>180</option>
+                                <option>190</option>
+                                <option>200</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Aspect Ratio</label>
+                            <select class="form-select">
+                                <option>Select Aspect Ratio</option>
+                                <option>50</option>
+                                <option>55</option>
+                                <option>60</option>
+                                <option>65</option>
+                                <option>70</option>
+                                <option>75</option>
+                                <option>80</option>
+                                <option>85</option>
+                                <option>90</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Rim Size</label>
+                            <select class="form-select">
+                                <option>Select Rim Size</option>
+                                <option>15</option>
+                                <option>16</option>
+                                <option>17</option>
+                                <option>18</option>
+                                <option>19</option>
+                                <option>20</option>
+                                <option>21</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-search">
+                            <i class="fas fa-search"></i>
+                            Search Tyres
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Premium tyres for ultimate performance</p>
+            
+            <div class="products-grid" id="featuredProductsGrid">
+                <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>Loading featured products...</p>
+                </div>
+            </div>
+            
+            <div class="view-more">
+                <button class="btn btn-outline" onclick="window.location.href='product.html'">
+                    View All Products
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section">
+        <div class="container">
+            <h2 class="section-title">Trending Brands</h2>
+            <p class="section-subtitle">Choose from the world's best tyre manufacturers</p>
+            
+            <div class="brands-carousel" aria-label="Trending tyre brands carousel">
+                <button class="brand-nav prev" aria-label="Previous brands">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="brands-track" id="brandsTrack">
+                    <div class="brand-card" data-brand="pirelli">
+                        <div class="brand-image">
+                            <img src="images/pirelli-logo.png" alt="Pirelli">
+                        </div>
+                        <div class="brand-info">
+                            <h3>Pirelli</h3>
+                            <p>Italian Excellence in Performance</p>
+                            <button class="btn-explore">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="metzeler">
+                        <div class="brand-image">
+                            <img src="images/metzeler-logo.png" alt="Metzeler">
+                        </div>
+                        <div class="brand-info">
+                            <h3>Metzeler</h3>
+                            <p>German Engineering Precision</p>
+                            <button class="btn-explore">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="michelin">
+                        <div class="brand-image">
+                            <img src="images/michelin-logo.png" alt="Michelin">
+                        </div>
+                        <div class="brand-info">
+                            <h3>Michelin</h3>
+                            <p>French Innovation & Safety</p>
+                            <button class="btn-explore">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="reise-moto">
+                        <div class="brand-image">
+                            <img src="images/reisemoto.png" alt="Reise Moto">
+                        </div>
+                        <div class="brand-info">
+                            <h3>Reise Moto</h3>
+                            <p>Adventure-Ready Dual Sport Excellence</p>
+                            <button class="btn-explore">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="vrdestien">
+                        <div class="brand-image">
+                            <img src="images/vrdestien.png" alt="Vrdestien Tyres">
+                        </div>
+                        <div class="brand-info">
+                            <h3>VRDESTIEN TYRES</h3>
+                            <p>Precision Crafted European Performance</p>
+                            <button class="btn-explore">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="dunlop">
+                        <div class="brand-image">
+                            <img src="images/dunlop.png" alt="Dunlop">
+                        </div>
+                        <div class="brand-info">
+                            <h3>Dunlop</h3>
+                            <p>Track-Proven Rubber Innovation</p>
+                            <button class="btn-explore">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="apollo">
+                        <div class="brand-image">
+                            <img src="images/apollo.png" alt="Apollo Tyres">
+                        </div>
+                        <div class="brand-info">
+                            <h3>Apollo</h3>
+                            <p>Reliable Grip for Daily Riders</p>
+                            <button class="btn-explore">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="ceat">
+                        <div class="brand-image">
+                            <img src="images/ceat.jpg" alt="Ceat Tyres">
+                        </div>
+                        <div class="brand-info">
+                            <h3>CEAT</h3>
+                            <p>Trusted Traction for Every Terrain</p>
+                            <button class="btn-explore">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="mrf">
+                        <div class="brand-image">
+                            <img src="images/mrf.png" alt="MRF Tyres">
+                        </div>
+                        <div class="brand-info">
+                            <h3>MRF</h3>
+                            <p>Bulletproof Durability for City Streets</p>
+                            <button class="btn-explore">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="brembo">
+                        <div class="brand-image">
+                            <img src="images/brembo.jpg" alt="Brembo">
+                        </div>
+                        <div class="brand-info">
+                            <h3>Brembo</h3>
+                            <p>Legendary Italian Braking Power</p>
+                            <button class="btn-explore">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="brand-nav next" aria-label="Next brands">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Horizontal carousel behaviour for brand cards with auto-scroll
+        const brandsTrack = document.getElementById('brandsTrack');
+        const prevBrandButton = document.querySelector('.brand-nav.prev');
+        const nextBrandButton = document.querySelector('.brand-nav.next');
+        const autoplayDelay = 3000; // 3 seconds
+        let autoScrollTimer;
+
+        const scrollAmount = () => brandsTrack?.firstElementChild?.getBoundingClientRect().width || 300;
+
+        const startAutoScroll = () => {
+            if (!brandsTrack) return;
+            clearInterval(autoScrollTimer);
+            autoScrollTimer = setInterval(() => {
+                const amount = scrollAmount();
+                const maxScrollLeft = brandsTrack.scrollWidth - brandsTrack.clientWidth;
+                const nextPosition = brandsTrack.scrollLeft + amount;
+
+                if (nextPosition >= maxScrollLeft - 1) {
+                    // Reset to start when we reach the end
+                    brandsTrack.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    brandsTrack.scrollBy({ left: amount, behavior: 'smooth' });
+                }
+            }, autoplayDelay);
+        };
+
+        const handleManualScroll = (direction) => {
+            if (!brandsTrack) return;
+            const amount = scrollAmount();
+            const maxScrollLeft = brandsTrack.scrollWidth - brandsTrack.clientWidth;
+            const nextPosition = brandsTrack.scrollLeft + direction * amount;
+
+            if (nextPosition < 0) {
+                brandsTrack.scrollTo({ left: maxScrollLeft, behavior: 'smooth' });
+            } else if (nextPosition > maxScrollLeft) {
+                brandsTrack.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                brandsTrack.scrollTo({ left: nextPosition, behavior: 'smooth' });
+            }
+
+            startAutoScroll(); // Restart timer after manual interaction
+        };
+
+        prevBrandButton?.addEventListener('click', () => handleManualScroll(-1));
+        nextBrandButton?.addEventListener('click', () => handleManualScroll(1));
+
+        brandsTrack?.addEventListener('mouseenter', () => clearInterval(autoScrollTimer));
+        brandsTrack?.addEventListener('mouseleave', startAutoScroll);
+
+        startAutoScroll();
+    </script>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Shop By Categories</h2>
+            <p class="section-subtitle">Find the perfect tyre for your riding style</p>
+            
+            <div class="categories-carousel">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="images/supersports.jpg" alt="Supersports Tyres">
+                    </div>
+                    <h3>Supersports</h3>
+                    <p>Maximum grip & performance</p>
+                    <a href="product.html" class="category-link">Shop Now →</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="images/sportsturing.jpg" alt="Sport Touring Tyres">
+                    </div>
+                    <h3>Sport Touring</h3>
+                    <p>Perfect balance & comfort</p>
+                    <a href="product.html" class="category-link">Shop Now →</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="images/dualsports.jpg" alt="Dual-Sport Tyres">
+                    </div>
+                    <h3>Dual-Sport</h3>
+                    <p>On-road & off-road ready</p>
+                    <a href="#" class="category-link">Shop Now →</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="images/reisemoto.png" alt="Cruiser Tyres">
+                    </div>
+                    <h3>Cruiser</h3>
+                    <p>Long-lasting & comfortable</p>
+                    <a href="#" class="category-link">Shop Now →</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="images/dualsports.jpg" alt="Knobby Tyres">
+                    </div>
+                    <h3>Knobby</h3>
+                    <p>Off-road adventures</p>
+                    <a href="#" class="category-link">Shop Now →</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="images/racingslicks.jpg" alt="Racing Slicks Tyres">
+                    </div>
+                    <h3>Racing Slicks</h3>
+                    <p>Track-ready performance</p>
+                    <a href="#" class="category-link">Shop Now →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-subtitle">Real reviews from real riders</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Excellent quality tyres and super fast delivery! The DriveTribe team helped me choose the perfect tyres for my Ninja. Highly recommended!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Rahul Kumar</h4>
+                            <span>Kawasaki Ninja Owner</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Best prices in the market! Got my Michelin tyres at an amazing discount. The website is easy to use and checkout was seamless."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Priya Sharma</h4>
+                            <span>Ducati Rider</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Great customer service and genuine products. They helped me find the right tyres for my touring needs. Will definitely buy again!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Amit Patel</h4>
+                            <span>BMW GS Owner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Free Shipping</h3>
+                    <p>Pan India delivery on all orders</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>100% Genuine</h3>
+                    <p>Authentic products guaranteed</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Expert assistance anytime</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>Hassle-free return policy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Stay Updated</h2>
+                    <p>Get exclusive deals and latest updates on new arrivals</p>
+                </div>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" class="email-input">
+                    <button class="btn btn-subscribe">
+                        Subscribe
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <div class="logo-wrapper">
+                    <a href="index.html"><img src="images/footer.png" alt="Drivetribe Tyres Logo" class="footer-image"></a>
+                </div>
+                    </div>
+                    <p class="footer-desc">
+                        Your trusted partner for premium motorcycle tyres. Experience the perfect blend of performance, safety, and durability.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Brands</a></li>
+                        <li><a href="#">Hot Deals</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Supersports Tyres</a></li>
+                        <li><a href="#">Sport Touring Tyres</a></li>
+                        <li><a href="#">Dual-Sport Tyres</a></li>
+                        <li><a href="#">Cruiser Tyres</a></li>
+                        <li><a href="#">Racing Slicks</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +91 9289426660</p>
+                        <p><i class="fas fa-envelope"></i> aameersohail001@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 DriveTribe Tyres. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-google-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-btn">
+        <a href="https://wa.me/919289426660" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span class="whatsapp-tooltip">Chat with us</span>
+        </a>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Custom JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Featured Products Loader -->
+    <script>
+        (function() {
+            const API_BASE = (window.API_BASE) ? String(window.API_BASE).replace(/\/$/, '') : 'https://backend.drivetribetyres.com';
+            
+            function resolveImageUrl(imageUrl) {
+                if (!imageUrl) return 'images/prod1.jpg';
+                if (/^https?:\/\//i.test(imageUrl)) return imageUrl;
+                return `${API_BASE}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
+            }
+            
+            function formatPrice(price) {
+                return `₹${Number(price).toLocaleString('en-IN')}`;
+            }
+            
+            async function loadFeaturedProducts() {
+                const grid = document.getElementById('featuredProductsGrid');
+                if (!grid) return;
+                
+                try {
+                    const response = await fetch(`${API_BASE}/api/products?featured=true&limit=8`);
+                    if (!response.ok) throw new Error('Failed to load products');
+                    
+                    const data = await response.json();
+                    const products = data.items || [];
+                    
+                    if (products.length === 0) {
+                        grid.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-secondary);"><p>No featured products available.</p></div>';
+                        return;
+                    }
+                    
+                    grid.innerHTML = products.map(product => {
+                        const imageUrl = resolveImageUrl(product.image_url);
+                        const price = formatPrice(product.price);
+                        const brandClass = product.brand === 'METZELER' ? 'brand-metzeler' : (product.brand === 'MICHELIN' ? 'brand-michelin' : (product.brand === 'PIRELLI' ? 'brand-pirelli' : ''));
+                        
+                        // WhatsApp message with product details
+                        const whatsappMessage = encodeURIComponent(`Hi, I'm interested in ${product.title} (${product.brand || ''}). Price: ₹${Number(product.price||0).toLocaleString('en-IN')}`);
+                        const whatsappUrl = `https://wa.me/919289426660?text=${whatsappMessage}`;
+                        
+                        return `
+                            <article class="card" data-id="${product.id}">
+                                <span class="glow-corner"></span>
+                                <a href="product-detail.html?id=${encodeURIComponent(product.id)}" style="text-decoration:none; color:inherit;">
+                                    <figure class="media">
+                                        <img src="${imageUrl}" alt="${product.title}" onerror="this.src='images/prod1.jpg'" />
+                                    </figure>
+                                </a>
+                                <div class="content">
+                                    <div class="meta">
+                                        ${product.brand ? `<span class="tag ${brandClass}">${product.brand}</span>` : ''}
+                                        ${product.category ? `<span class="pill">${product.category}</span>` : ''}
+                                    </div>
+                                    <a href="product-detail.html?id=${encodeURIComponent(product.id)}" style="text-decoration:none; color:inherit;"><h3 class="title">${product.title || ''}</h3></a>
+                                    <div class="price-row-cta">
+                                        <div class="price">₹ ${Number(product.price||0).toLocaleString('en-IN')}</div>
+                                        <div class="cta">
+                                            <a class="btn primary" href="${whatsappUrl}" target="_blank" title="Contact on WhatsApp">Enquire Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        `;
+                    }).join('');
+                } catch (error) {
+                    console.error('Error loading featured products:', error);
+                    grid.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-secondary);"><p>Unable to load featured products. Please try again later.</p></div>';
+                }
+            }
+            
+            // Load featured products when DOM is ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', loadFeaturedProducts);
+            } else {
+                loadFeaturedProducts();
+            }
+        })();
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | DriveTribe Tyres</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffd93d;
+            --bg-dark: #0a0a0a;
+            --bg-dark-secondary: #1a1a1a;
+            --bg-dark-tertiary: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #b4b4b4;
+            --text-muted: #7a7a7a;
+            --glass-bg: rgba(26, 26, 26, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --neon-glow: 0 0 20px rgba(255, 107, 107, 0.5);
+            --neon-glow-blue: 0 0 20px rgba(78, 205, 196, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        /* Main Container */
+        .auth-container {
+            display: flex;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Left Side - Image */
+        .auth-left {
+            flex: 1;
+            position: relative;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .auth-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg, 
+                rgba(255, 107, 107, 0.3) 0%, 
+                rgba(10, 10, 10, 0.7) 50%, 
+                rgba(78, 205, 196, 0.3) 100%
+            );
+            z-index: 1;
+        }
+
+        .auth-branding {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .brand-logo i {
+            font-size: 60px;
+            color: var(--primary-color);
+            filter: drop-shadow(var(--neon-glow));
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .brand-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+        }
+
+        .brand-tagline {
+            font-size: 24px;
+            color: var(--text-secondary);
+            margin-top: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .brand-features {
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-item i {
+            color: var(--secondary-color);
+            font-size: 20px;
+            width: 30px;
+        }
+
+        .feature-item span {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* Right Side - Forms */
+        .auth-right {
+            flex: 1;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .auth-right::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 107, 0.05) 0%, 
+                transparent 30%, 
+                transparent 70%, 
+                rgba(78, 205, 196, 0.05) 100%);
+            pointer-events: none;
+        }
+
+        .auth-form-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 60px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(42, 42, 42, 0.8);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            background: rgba(42, 42, 42, 1);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        /* Header */
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .auth-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .auth-subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* Form Toggle */
+        .form-toggle {
+            display: flex;
+            background: var(--bg-dark-tertiary);
+            border-radius: 50px;
+            padding: 5px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 15px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 45px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .toggle-btn.active {
+            color: var(--text-primary);
+        }
+
+        .toggle-indicator {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: calc(50% - 5px);
+            height: calc(100% - 10px);
+            background: linear-gradient(45deg, var(--primary-color), #ff8e53);
+            border-radius: 45px;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1;
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Forms */
+        .auth-forms {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-form {
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+        }
+
+        .auth-form.active {
+            opacity: 1;
+            transform: translateX(0);
+            position: relative;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 18px 50px 18px 20px;
+            background: rgba(42, 42, 42, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(42, 42, 42, 0.8);
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus + .input-icon {
+            color: var(--primary-color);
+        }
+
+        .password-toggle {
+            cursor: pointer;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, var(--primary-color), #ff8e53);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .divider span {
+            padding: 0 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Social Login */
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            padding: 15px;
+            background: rgba(42, 42, 42, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--secondary-color);
+            box-shadow: var(--neon-glow-blue);
+        }
+
+        .social-btn i {
+            font-size: 18px;
+        }
+
+        .google { color: #db4437; }
+        .facebook { color: #4267B2; }
+
+        /* Form Options */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            margin-right: 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .custom-checkbox::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: white;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        .checkbox-container input:checked + .custom-checkbox {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-container input:checked + .custom-checkbox::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .checkbox-container input {
+            display: none;
+        }
+
+        .forgot-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .forgot-link:hover {
+            text-shadow: var(--neon-glow-blue);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .submit-btn.loading .loading {
+            display: inline-block;
+        }
+
+        .submit-btn.loading .btn-text {
+            opacity: 0.7;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.5)); }
+            to { filter: drop-shadow(0 0 25px rgba(255, 107, 107, 0.8)); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .auth-left {
+                display: none;
+            }
+            
+            .auth-right {
+                flex: 1;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .auth-form-container {
+                padding: 40px 20px;
+            }
+
+            .auth-title {
+                font-size: 28px;
+            }
+
+            .brand-text {
+                font-size: 32px;
+            }
+
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Floating particles animation */
+        .floating-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float-particle 8s linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Back Button -->
+        <div class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i>
+        </div>
+
+        <!-- Left Side - Image & Branding -->
+        <div class="auth-left">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Sports Car" class="auth-image">
+            <div class="image-overlay"></div>
+            <div class="floating-particles">
+                <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+                <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+                <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+                <div class="particle" style="left: 40%; animation-delay: 3s;"></div>
+                <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+                <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+                <div class="particle" style="left: 70%; animation-delay: 6s;"></div>
+                <div class="particle" style="left: 80%; animation-delay: 7s;"></div>
+            </div>
+            
+            <div class="auth-branding">
+                <div class="brand-logo">
+                    <i class="fas fa-fire-flame-curved"></i>
+                </div>
+                <div class="brand-text">DRIVETRIBE</div>
+                <div class="brand-tagline">Premium Performance Tyres</div>
+                
+                <div class="brand-features">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>100% Authentic Products</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>Pan India Fast Delivery</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-award"></i>
+                        <span>Premium Brand Partners</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-headset"></i>
+                        <span>24/7 Expert Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Auth Forms -->
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <!-- Header -->
+                <div class="auth-header">
+                    <h1 class="auth-title" id="authTitle">Welcome Back</h1>
+                    <p class="auth-subtitle" id="authSubtitle">Sign in to your account</p>
+                </div>
+
+                <!-- Form Toggle -->
+                <div class="form-toggle">
+                    <button class="toggle-btn active" onclick="showLogin()">Login</button>
+                    <button class="toggle-btn" onclick="showSignup()">Sign Up</button>
+                    <div class="toggle-indicator" id="toggleIndicator"></div>
+                </div>
+
+                <!-- Forms Container -->
+                <div class="auth-forms">
+                    <!-- Login Form -->
+                    <form class="auth-form active" id="loginForm">
+                        <!-- Social Login -->
+                        <div class="social-login">
+                            <button type="button" class="social-btn">
+                                <i class="fab fa-google google"></i>
+                                Google
+                            </button>
+                            <button type="button" class="social-btn">
+                                <i class="fab fa-facebook facebook"></i>
+                                Facebook
+                            </button>
+                        </div>
+
+                        <div class="divider">
+                            <span>or continue with email</span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <div class="input-container">
+                                <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email" required>
+                                <i class="fas fa-envelope input-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <div class="input-container">
+                                <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                                <i class="fas fa-eye input-icon password-toggle" onclick="togglePassword('loginPassword', this)"></i>
+                            </div>
+                        </div>
+
+                        <!-- Form Options -->
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="rememberMe">
+                                <div class="custom-checkbox"></div>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-link">Forgot password?</a>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="submit-btn">
+                            <div class="loading"></div>
+                            <span class="btn-text">Sign In</span>
+                        </button>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form class="auth-form" id="signupForm">
+                        <!-- Social Login -->
+                        <div class="social-login">
+                            <button type="button" class="social-btn">
+                                <i class="fab fa-google google"></i>
+                                Google
+                            </button>
+                            <button type="button" class="social-btn">
+                                <i class="fab fa-facebook facebook"></i>
+                                Facebook
+                            </button>
+                        </div>
+
+                        <div class="divider">
+                            <span>or create new account</span>
+                        </div>
+
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label for="signupName">Full Name</label>
+                            <div class="input-container">
+                                <input type="text" class="form-input" id="signupName" placeholder="Enter your full name" required>
+                                <i class="fas fa-user input-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <div class="input-container">
+                                <input type="email" class="form-input" id="signupEmail" placeholder="Enter your email" required>
+                                <i class="fas fa-envelope input-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <div class="input-container">
+                                <input type="password" class="form-input" id="signupPassword" placeholder="Create a password" required>
+                                <i class="fas fa-eye input-icon password-toggle" onclick="togglePassword('signupPassword', this)"></i>
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <div class="input-container">
+                                <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm your password" required>
+                                <i class="fas fa-eye input-icon password-toggle" onclick="togglePassword('confirmPassword', this)"></i>
+                            </div>
+                        </div>
+
+                        <!-- Terms -->
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="agreeTerms" required>
+                                <div class="custom-checkbox"></div>
+                                I agree to the <a href="#" class="forgot-link">Terms & Conditions</a>
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="submit-btn">
+                            <div class="loading"></div>
+                            <span class="btn-text">Create Account</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize animations with CSS
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements will animate via CSS transitions when loaded
+            const elements = document.querySelectorAll('.auth-left, .auth-right, .brand-logo, .brand-text, .brand-tagline, .feature-item, .auth-form-container');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.8s, transform 0.8s';
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                }, index * 100);
+            });
+        });
+
+        // Form toggle functionality
+        function showLogin() {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const indicator = document.getElementById('toggleIndicator');
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            const toggleBtns = document.querySelectorAll('.toggle-btn');
+
+            // Update toggle buttons
+            toggleBtns[0].classList.add('active');
+            toggleBtns[1].classList.remove('active');
+
+            // Move indicator with CSS
+            indicator.style.left = '5px';
+            indicator.style.transition = 'left 0.3s';
+
+            // Switch forms with CSS
+            signupForm.style.transform = 'translateX(100%)';
+            signupForm.style.opacity = '0';
+            signupForm.style.transition = 'transform 0.3s, opacity 0.3s';
+            
+            setTimeout(() => {
+                signupForm.classList.remove('active');
+                loginForm.classList.add('active');
+                loginForm.style.transform = 'translateX(-100%)';
+                loginForm.style.opacity = '0';
+                loginForm.style.transition = 'transform 0.3s, opacity 0.3s';
+                
+                setTimeout(() => {
+                    loginForm.style.transform = 'translateX(0)';
+                    loginForm.style.opacity = '1';
+                }, 10);
+            }, 300);
+
+            // Update text
+            title.textContent = 'Welcome Back';
+            subtitle.textContent = 'Sign in to your account';
+        }
+
+        function showSignup() {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const indicator = document.getElementById('toggleIndicator');
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            const toggleBtns = document.querySelectorAll('.toggle-btn');
+
+            // Update toggle buttons
+            toggleBtns[1].classList.add('active');
+            toggleBtns[0].classList.remove('active');
+
+            // Move indicator with CSS
+            indicator.style.left = 'calc(50% + 0px)';
+            indicator.style.transition = 'left 0.3s';
+
+            // Switch forms with CSS
+            loginForm.style.transform = 'translateX(-100%)';
+            loginForm.style.opacity = '0';
+            loginForm.style.transition = 'transform 0.3s, opacity 0.3s';
+            
+            setTimeout(() => {
+                loginForm.classList.remove('active');
+                signupForm.classList.add('active');
+                signupForm.style.transform = 'translateX(100%)';
+                signupForm.style.opacity = '0';
+                signupForm.style.transition = 'transform 0.3s, opacity 0.3s';
+                
+                setTimeout(() => {
+                    signupForm.style.transform = 'translateX(0)';
+                    signupForm.style.opacity = '1';
+                }, 10);
+            }, 300);
+
+            // Update text
+            title.textContent = 'Join DriveTribe';
+            subtitle.textContent = 'Create your account';
+        }
+
+        // Password toggle functionality
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            const isPassword = input.type === 'password';
+            
+            input.type = isPassword ? 'text' : 'password';
+            icon.className = isPassword ? 'fas fa-eye-slash input-icon password-toggle' : 'fas fa-eye input-icon password-toggle';
+        }
+
+        // Form submissions
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleFormSubmit(this, 'Signing in...');
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check password match
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            handleFormSubmit(this, 'Creating account...');
+        });
+
+        function handleFormSubmit(form, loadingText) {
+            const submitBtn = form.querySelector('.submit-btn');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const originalText = btnText.textContent;
+            
+            // Show loading
+            submitBtn.classList.add('loading');
+            btnText.textContent = loadingText;
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                submitBtn.classList.remove('loading');
+                btnText.textContent = originalText;
+                submitBtn.disabled = false;
+                
+                // Show success animation with CSS
+                submitBtn.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    submitBtn.style.transform = 'scale(1)';
+                    setTimeout(() => {
+                        submitBtn.style.transform = 'scale(1.05)';
+                        setTimeout(() => {
+                            submitBtn.style.transform = 'scale(1)';
+                            // Redirect to main page
+                            window.location.href = 'index.html';
+                        }, 100);
+                    }, 100);
+                }, 100);
+            }, 2000);
+        }
+
+        // Go back functionality
+        function goBack() {
+            const container = document.querySelector('.auth-container');
+            container.style.transform = 'scale(0.8)';
+            container.style.opacity = '0';
+            container.style.transition = 'transform 0.5s, opacity 0.5s';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 500);
+        }
+
+        // Input focus animations
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                const parent = this.parentElement.parentElement;
+                parent.style.transform = 'translateY(-5px)';
+                parent.style.transition = 'transform 0.3s';
+            });
+
+            input.addEventListener('blur', function() {
+                const parent = this.parentElement.parentElement;
+                parent.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Social button animations
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            this.style.transform = 'scale(1)';
+                        }, 100);
+                    }, 100);
+                }, 100);
+            });
+        });
+
+        // Particle animation on scroll
+        window.addEventListener('scroll', () => {
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach(particle => {
+                const speed = Math.random() * 0.5 + 0.1;
+                particle.style.transform += ` translateY(${speed}px)`;
+            });
+        });
+    </script>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>DriveTribe Tyres — Product Details</title>
+  <style>
+    :root {
+      --bg-dark: #0a0a0a; --bg-dark-secondary: #1a1a1a; --bg-dark-tertiary: #2a2a2a;
+      --text-primary: #ffffff; --text-secondary: #b4b4b4; --accent: #ff5e00;
+    }
+    body { margin:0; background: var(--bg-dark); color: var(--text-primary); font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial; }
+    .container { max-width: 1220px; margin: 120px auto 60px; padding: 0 20px; }
+    .breadcrumbs { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+    .breadcrumbs a{ color: var(--text-secondary); text-decoration:none }
+    .card { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; background: var(--bg-dark-secondary); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; }
+    @media (max-width: 1100px) { .card { grid-template-columns: 1fr; gap: 18px; } }
+    .media { background: #0f0f0f; border-radius: 12px; display:grid; place-items:center; aspect-ratio: 4/3; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
+    .media img { width: 100%; height: 72%; max-height: 560px; object-fit: contain; }
+    @media (max-width: 1100px) { .media img { max-height: 460px; } }
+    @media (max-width: 640px) { .media { padding: 10px; } .media img { max-height: 360px; } }
+    .brand-badge { display:inline-block; background:#161616; border:1px solid rgba(255,255,255,0.12); border-radius:6px; padding:6px 10px; font-weight:800; letter-spacing:0.3px; margin-bottom:8px; }
+    .title { margin: 0 0 4px 0; font-weight: 900; font-size: clamp(26px, 4.3vw, 44px); line-height:1.1; }
+    .subtitle { margin: 0 0 10px 0; font-size: clamp(14px, 2.1vw, 20px); color: var(--text-secondary); }
+    .meta { color: var(--text-secondary); display:flex; gap:8px; align-items:center; margin-bottom: 8px; }
+    .price-box { margin: 10px 0 6px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .mrp { color:#ff6b6b; text-decoration: line-through; opacity:0.7; font-size: clamp(16px, 2vw, 22px); }
+    .discount { background:#116b00; padding:6px 10px; border-radius:999px; font-weight:800; font-size:12px; }
+    .price { font-size: clamp(26px, 5vw, 46px); font-weight: 900; margin: 0 0 6px 0; }
+    .stars { color:#999; letter-spacing:6px; margin: 10px 0; }
+    .buy { display:flex; gap: 10px; align-items:center; margin: 12px 0 14px; flex-wrap: wrap; }
+    .btn { border:none; cursor:pointer; padding: 12px 14px; border-radius: 10px; font-weight: 800; }
+    .btn.primary { background: var(--accent); color: #0a0a0a; text-decoration:none }
+    .btn.ghost { background: transparent; color: #fff; border:1px solid rgba(255,255,255,0.15) ; text-decoration: none;}
+    .info-list { margin-top:8px; display:grid; gap:10px; }
+    .info-item { display:flex; align-items:center; gap:10px; color:var(--text-primary); }
+    .info-label { color:var(--text-secondary); }
+    .specs { margin-top: 22px; background: var(--bg-dark-tertiary); border-radius: 12px; padding: 12px; border: 1px solid rgba(255,255,255,0.06); }
+    .specs h4 { margin:0 0 10px 0; }
+    .spec-table { width:100%; border-collapse: collapse; }
+    .spec-table th, .spec-table td { padding:12px 10px; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .spec-table th { text-align:left; color:#bdbdbd; font-weight:600; width:40%; }
+    .about { margin-top: 26px; background: var(--bg-dark-secondary); border: 1px dashed rgba(255,255,255,0.1); border-radius: 12px; padding: 18px; }
+    .about h3 { margin:0 0 10px 0; }
+    .about ul { margin:0; padding-left: 18px; line-height:1.7; }
+    /* footer { opacity: 0.6; text-align:center; font-size: 12px; padding: 28px 0; } */
+    @media (max-width: 640px) {
+      .btn { width: 100%; text-align: center; }
+      .spec-table th, .spec-table td { padding:10px 8px; }
+    }
+
+    /* Ensure hamburger menu styles are not overridden */
+    .hamburger-menu-btn {
+      display: none !important; /* Hidden by default on desktop */
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 1001;
+      position: relative;
+      margin-left: auto;
+    }
+
+    .hamburger-line {
+      width: 25px;
+      height: 3px;
+      background: var(--accent);
+      transition: all 0.3s ease;
+      border-radius: 2px;
+      transform-origin: center;
+    }
+
+    /* Mobile menu behavior when hamburger is active */
+    .hamburger-menu-btn.active + .nav-menu {
+      position: fixed;
+      top: 70px;
+      right: 0;
+      width: 100%;
+      height: calc(100vh - 70px);
+      background: white;
+      box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+      z-index: 1000;
+      padding: 20px;
+      transform: translateX(0);
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+      display: block;
+    }
+
+    .hamburger-menu-btn.active + .nav-menu .nav-list {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .hamburger-menu-btn.active + .nav-menu .nav-item {
+      width: 100%;
+      border-bottom: 1px solid #eee;
+      padding: 0;
+    }
+
+    .hamburger-menu-btn.active + .nav-menu .nav-item:last-child {
+      border-bottom: none;
+    }
+
+    .hamburger-menu-btn.active + .nav-menu .nav-link {
+      font-size: 18px;
+      display: block;
+      padding: 15px 0;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .hamburger-menu-btn.active + .nav-menu .nav-link:hover {
+      color: var(--text-secondary);
+    }
+
+    /* Mobile overlay when hamburger is active */
+    .hamburger-menu-btn.active ~ .mobile-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      opacity: 1;
+      visibility: visible;
+      transition: all 0.3s ease;
+    }
+
+    /* Hamburger Animation */
+    .hamburger-menu-btn.active .hamburger-line:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .hamburger-menu-btn.active .hamburger-line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger-menu-btn.active .hamburger-line:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      .hamburger-menu-btn {
+        display: flex !important;
+      }
+      
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: white;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        z-index: 1000;
+        padding: 20px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        overflow-y: auto;
+        display: block;
+      }
+      
+      .nav-menu.active {
+        transform: translateX(0);
+      }
+      
+      .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      
+      .nav-item {
+        width: 100%;
+        border-bottom: 1px solid #eee;
+        padding: 0;
+      }
+      
+      .nav-item:last-child {
+        border-bottom: none;
+      }
+      
+      .nav-link {
+        font-size: 18px;
+        display: block;
+        padding: 15px 0;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+      
+      .nav-link:hover {
+        color: var(--text-secondary);
+      }
+      
+      .dropdown-menu {
+        position: static;
+        background: #f8f9fa;
+        box-shadow: none;
+        border-radius: 8px;
+        margin-top: 10px;
+        padding: 15px;
+        width: 100%;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+      }
+      
+      .nav-item.dropdown.active .dropdown-menu {
+        display: block;
+        max-height: 1000px;
+        padding: 15px;
+      }
+      
+      .mega-menu {
+        flex-direction: column;
+        gap: 20px;
+        min-width: auto;
+      }
+      
+      .mega-menu-column {
+        width: 100%;
+      }
+      
+      .mega-menu-column h4 {
+        color: var(--accent);
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+      
+      .mega-menu-column a {
+        display: block;
+        padding: 8px 0;
+        color: #666;
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s ease;
+      }
+      
+      .mega-menu-column a:hover {
+        color: var(--accent);
+      }
+      
+      /* Mobile overlay */
+      .mobile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+      
+      .mobile-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  </style>
+  <script>
+    window.API_BASE = window.API_BASE || 'https://backend.drivetribetyres.com';
+    function resolveImageUrl(imageUrl) {
+      if (!imageUrl) return '';
+      if (/^https?:\/\//i.test(imageUrl)) return imageUrl;
+      const base = (window.API_BASE || '').replace(/\/$/, '');
+      return `${base}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
+    }
+  </script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-wrapper">
+          <a href="index.html"><img src="images/drivetribelogo.png" alt="Drivetribe Tyres Logo" class="logo-image"></a>
+        </div>
+      </div>
+      
+      <!-- Hamburger Menu Button -->
+      <button class="hamburger-menu-btn" id="hamburgerBtn">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li class="nav-item dropdown">
+            <a href="#" class="nav-link">Categories <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu mega-menu">
+              <div class="mega-menu-column">
+                <h4>Tyre Types</h4>
+                <a href="supersports-tyres.html">Supersports Tyres</a>
+                <a href="sport-touring-tyres.html">Sport Touring Tyres</a>
+                <a href="dual-sport-tyres.html">Dual-Sport Tyres</a>
+                <a href="cruiser-tyres.html">Cruiser Tyres</a>
+                <a href="knobby-tyres.html">Knobby Tyres</a>
+                <a href="racing-slicks.html">Racing Slicks</a>
+              </div>
+              <div class="mega-menu-column">
+                <h4>Top Brands</h4>
+                <a href="pirelli.html">Pirelli</a>
+                <a href="metzeler.html">Metzeler</a>
+                <a href="michelin.html">Michelin</a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a href="#" class="nav-link">Vehicle Brands <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu mega-menu wide">
+              <div class="mega-menu-column">
+                <a href="aprilia.html">Aprilia</a>
+                <a href="benelli.html">Benelli</a>
+                <a href="bmw.html">BMW</a>
+                <a href="ducati.html">Ducati</a>
+                <a href="reisemoto.html">Reise Moto</a>
+                <a href="ceat.html">Ceat</a>
+              </div>
+              <div class="mega-menu-column">
+                <a href="harley-davidson.html">Harley Davidson</a>
+                <a href="honda.html">Honda</a>
+                <a href="indian.html">Indian</a>
+                <a href="kawasaki.html">Kawasaki</a>
+                <a href="vrdestien.html">Vrdestien Tyres</a>
+                <a href="MRF.html">MRF</a>
+              </div>
+              <div class="mega-menu-column">
+                <a href="ktm.html">KTM</a>
+                <a href="mv-agusta.html">MV Agusta</a>
+                <a href="moto-morini.html">Moto Morini</a>
+                <a href="royal-enfield.html">Royal Enfield</a>
+                <a href="dunlop.html">Dunlop</a>
+                <a href="brembo.html">Brembo</a>
+              </div>
+              <div class="mega-menu-column">
+                <a href="suzuki.html">Suzuki</a>
+                <a href="triumph.html">Triumph</a>
+                <a href="ultraviolette.html">Ultraviolette</a>
+                <a href="yamaha.html">Yamaha</a>
+                <a href="apollo.html">Apollo</a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link hot-deals">
+              <span class="fire-icon"></span> Contact Us
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a> / <a href="product.html">Products</a> / <span id="crumbTitle">Loading...</span></div>
+    <section class="card">
+      <figure class="media"><img id="prodImg" alt="Product" /></figure>
+      <div>
+        <div class="brand-badge" id="brandBadge"></div>
+        <h1 class="title" id="prodTitle">Loading...</h1>
+        <h2 class="subtitle" id="prodSubtitle"></h2>
+        <div class="price-box">
+          <div class="mrp" id="prodMrp" style="display:none"></div>
+          <div class="discount" id="prodDiscount" style="display:none"></div>
+        </div>
+        <div class="price" id="prodPrice"></div>
+        <div class="stars" aria-label="rating">★★★★★</div>
+        <div class="buy">
+          <a class="btn primary" href="contact.html">Enquire Now</a>
+          <a href="https://wa.me/919289426660" class="btn ghost" id="whatsappLink" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <div class="info-list">
+          <div class="info-item"><span>✔</span><span class="info-label">Availability:</span> <strong id="availability">On Pre-Order</strong></div>
+          <div class="info-item"><span>⚙</span><span class="info-label">Category:</span> <strong id="category"></strong></div>
+          <div class="info-item"><span>🚚</span><span class="info-label">Shipping Fee:</span> <strong id="shipping">250</strong></div>
+        </div>
+        <div class="specs">
+          <h4>Product Specifications</h4>
+          <table class="spec-table" id="specTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <h3>About This Product</h3>
+      <ul id="aboutList"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <div class="footer-logo">
+            <div class="logo-wrapper">
+              <a href="index.html"><img src="images/footer.png" alt="Drivetribe Tyres Logo" class="footer-image"></a>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Your trusted partner for premium motorcycle tyres. Experience the perfect blend of performance, safety, and durability.
+          </p>
+           <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Brands</a></li>
+            <li><a href="#">Hot Deals</a></li>
+            <li><a href="#">Blog</a></li>
+                        <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#">Supersports Tyres</a></li>
+            <li><a href="#">Sport Touring Tyres</a></li>
+            <li><a href="#">Dual-Sport Tyres</a></li>
+            <li><a href="#">Cruiser Tyres</a></li>
+            <li><a href="#">Racing Slicks</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Return Policy</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Contact Info</h4>
+          <div class="contact-info">
+            <p><i class="fas fa-phone"></i> +91 9289426660</p>
+            <p><i class="fas fa-envelope"></i> aameersohail001@gmail.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; <span id="y"></span> DriveTribe Tyres. All rights reserved.</p>
+        <div class="payment-methods">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-cc-paypal"></i>
+          <i class="fab fa-google-pay"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+   
+
+  <script>
+    (function() {
+      const yEl = document.getElementById('y');
+      if (yEl) yEl.textContent = new Date().getFullYear();
+    })();
+
+    const API_BASE = (window.API_BASE) ? String(window.API_BASE).replace(/\/$/, '') : 'https://backend.drivetribetyres.com';
+
+    function getQueryParam(key) {
+      const params = new URLSearchParams(location.search);
+      return params.get(key);
+    }
+
+    function setText(el, value) { el.textContent = value ?? ''; }
+
+    function specRow(label, value) {
+      return `<tr><th>${label}</th><td><strong>${value ?? '-'}</strong></td></tr>`;
+    }
+
+    async function loadProduct() {
+      const id = getQueryParam('id');
+      if (!id) {
+        setText(document.getElementById('prodTitle'), 'Product not found');
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/api/products/${encodeURIComponent(id)}`);
+        if (!res.ok) throw new Error('Failed');
+        const p = await res.json();
+
+        document.getElementById('crumbTitle').textContent = p.title;
+        const brandBadge = document.getElementById('brandBadge');
+        if (brandBadge) brandBadge.textContent = (p.brand || '').toUpperCase();
+        document.getElementById('prodTitle').textContent = p.title;
+        const subEl = document.getElementById('prodSubtitle');
+        if (subEl) subEl.textContent = `${p.size ? p.size + ' ' : ''}${p.category ? p.category : ''}`.trim();
+        document.getElementById('prodImg').src = resolveImageUrl(p.image_url || '');
+        document.getElementById('prodImg').alt = p.title;
+
+        const priceEl = document.getElementById('prodPrice');
+        const mrpEl = document.getElementById('prodMrp');
+        const discEl = document.getElementById('prodDiscount');
+        const priceNum = Number(p.price||0);
+        priceEl.textContent = `₹${priceNum.toLocaleString('en-IN')}/-`;
+        if (p.mrp && Number(p.mrp) > priceNum) {
+          mrpEl.textContent = `₹${Number(p.mrp).toLocaleString('en-IN')}/-`;
+          mrpEl.style.display = '';
+          const off = Math.round((1 - priceNum/Number(p.mrp)) * 100);
+          discEl.textContent = `${off}% off`;
+          discEl.style.display = '';
+        }
+
+        const catEl = document.getElementById('category');
+        if (catEl) catEl.textContent = p.category || '';
+        const availEl = document.getElementById('availability');
+        if (p.availability && availEl) availEl.textContent = p.availability;
+        const shipEl = document.getElementById('shipping');
+        if (p.shipping_fee && shipEl) shipEl.textContent = p.shipping_fee;
+
+        const specTable = document.getElementById('specTable');
+        if (specTable) specTable.innerHTML = [
+          specRow('Width', p.width ? `${p.width} mm` : p.width),
+          specRow('Size', p.size),
+          specRow('Aspect Ratio', p.aspect_ratio ? `${p.aspect_ratio} %` : p.aspect_ratio),
+          specRow('Rim Size', p.rim_size ? `${p.rim_size} inch` : p.rim_size),
+          specRow('Load Index', p.load_index),
+          specRow('Speed Index', p.speed_index),
+          specRow('Warranty', p.warranty),
+        ].join('');
+
+        const about = (p.description || '').split(/\n|\.|\r/).map(s => s.trim()).filter(Boolean);
+        const aboutList = document.getElementById('aboutList');
+        if (aboutList) aboutList.innerHTML = about.map(line => `<li>${line}</li>`).join('');
+
+        const waText = encodeURIComponent(`Hi, I'm interested in ${p.title} (ID: ${p.id}).`);
+        document.getElementById('whatsappLink').href = `https://wa.me/919289426660?text=${waText}`;
+      } catch (e) {
+        setText(document.getElementById('prodTitle'), 'Failed to load product');
+        console.error(e);
+      }
+    }
+
+    loadProduct();
+  </script>
+  
+    <!-- Back to Top Button -->
+    <button class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Custom JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
+
+
+
+
+

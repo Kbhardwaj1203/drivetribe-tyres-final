@@ -1,0 +1,17 @@
+{
+  "name": "drivetribe-tyres",
+  "version": "1.0.0",
+  "description": "DriveTribe Tyres - Premium Motorcycle Tyres Website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx live-server --port=3000 --open=/index.html",
+    "start": "npx live-server --port=3000 --open=/index.html",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": ["tyres", "motorcycle", "drivetribe"],
+  "author": "DriveTribe Tyres",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
